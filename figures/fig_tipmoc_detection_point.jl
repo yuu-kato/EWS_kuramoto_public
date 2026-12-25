@@ -101,10 +101,10 @@ const COLS_SPEC = [
 
 fig = Figure(size = FIGSIZE, figure_padding = (20, 30, 10, 10))
 
-Legend(fig[0, 1:length(COLS_SPEC)],
+Legend(fig[length(SET_LABELS) + 1, 1:length(COLS_SPEC)],
        [PolyElement(color = C_EARLY), PolyElement(color = C_LATE)],
        [L"\text{detected before } K_\mathrm{c}", L"\text{detected at or after } K_\mathrm{c}"];
-       orientation = :horizontal, framevisible = false, labelsize = FigStyle.LEGENDSIZE + 5)
+       orientation = :horizontal, framevisible = false, labelsize = FigStyle.LEGENDSIZE + 5, colgap = 80, tellheight = true, tellwidth = false)
 
 for (row, set) in enumerate(SET_LABELS)
     Label(fig[row, 0], set; rotation = pi/2, tellheight = false, fontsize = ROWLABELSIZE)
